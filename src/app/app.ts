@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { InventarioInicioComponent } from './components/inventario/inventario-inicio/inventario-inicio';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'],
+  imports: [InventarioInicioComponent] 
 })
-export class App {
-  protected readonly title = signal('parcial2');
+export class AppComponent {
+  title = 'Gestión de Inventario';
 }

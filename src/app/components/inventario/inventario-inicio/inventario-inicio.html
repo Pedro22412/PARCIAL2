@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Inventario</title>
+</head>
+<body>
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-4">
+      <h3><b>Agregar Producto</b></h3>
+      <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre del Producto:</label>
+        <input [(ngModel)]="nuevoProducto.nombre" type="text" class="form-control" id="nombre" />
+      </div>
+      <div class="mb-3">
+        <label for="cantidad" class="form-label">Cantidad:</label>
+        <input [(ngModel)]="nuevoProducto.cantidad" type="number" class="form-control" id="cantidad" />
+      </div>
+      <div class="mb-3">
+        <label for="precio" class="form-label">Precio:</label>
+        <input [(ngModel)]="nuevoProducto.precio" type="number" class="form-control" id="precio" />
+      </div>
+      <button class="btn btn-primary" (click)="agregarProducto()">Agregar</button>
+    </div>
+
+    <div class="col-md-8">
+      <h3><b>Gestión de Inventario</b></h3>
+      <h5>Lista de Productos</h5>
+      <table class="table table-striped mt-3">
+        <thead>
+          <tr>
+            <th>Nombre del Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of productos; let i = index">
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.cantidad }}</td>
+            <td>${{ p.precio }}</td>
+            <td>            
+              <button class="btn btn-warning btn-sm me-2">Editar</button>
+              <button class="btn btn-danger btn-sm">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+.container {
+  max-width: 900px;
+}
+
+h3 {
+  font-weight: bold;
+}
+
+table {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+button {
+  border-radius: 8px;
+}
